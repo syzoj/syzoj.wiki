@@ -26,7 +26,7 @@ DROP DATABASE `syzoj`;
 CREATE DATABASE `syzoj` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-此时启动 SYZOJ 网站端，TypeORM 将自动创建数据表。
+将配置文件中的 `db.migrated_to_typeorm` 设置为 `true` 并启动 SYZOJ 网站端，TypeORM 将自动创建数据表。
 
 最后，在 MariaDB 命令行中导入数据：
 
