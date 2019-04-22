@@ -33,3 +33,10 @@ CREATE DATABASE `syzoj` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 ```mysql
 SOURCE backup.sql;
 ```
+
+另外，可能还需要一些细节上的修正，这大多是由一些历史遗留问题引起的：
+
+```mysql
+UPDATE `judge_state` SET `language` = NULL WHERE `language` = "";
+UPDATE `judge_state` SET `code_length` = LENGTH(`code`) WHERE `language` IS NOT NULL;
+```
