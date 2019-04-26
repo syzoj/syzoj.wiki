@@ -28,7 +28,7 @@ CREATE DATABASE `syzoj` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 
 将配置文件中的 `db.migrated_to_typeorm` 设置为 `true` 并启动 SYZOJ 网站端，TypeORM 将自动创建数据表。
 
-最后，在 MariaDB 命令行中导入数据：
+在 MariaDB 命令行中导入数据：
 
 ```mysql
 SOURCE backup.sql;
@@ -40,3 +40,11 @@ SOURCE backup.sql;
 UPDATE `judge_state` SET `language` = NULL WHERE `language` = "";
 UPDATE `judge_state` SET `code_length` = LENGTH(`code`) WHERE `language` IS NOT NULL;
 ```
+
+执行到此处时，SYZOJ 已能够运行。此时运行迁移脚本 `migrates/build-statistics.js` 来建立 `SubmissionStatistics` 表：
+
+```bash
+node migrates/build-statistics.js
+```
+
+迁移脚本正常退出后即迁移完成。
