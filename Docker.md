@@ -2,6 +2,8 @@
 
 请参考 Docker 官方网站上的[说明](https://docs.docker.com/engine/install/#server)来在 Linux 上安装 Docker。请**不要**从发行版官方软件源中安装 Docker。
 
+**提示**：如果要使用 Docker 部署评测端，请确保宿主机为 Linux，并已按照[评测端部署指南](https://github.com/syzoj/syzoj/wiki/%E8%AF%84%E6%B5%8B%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)中的介绍来配置内核参数，否则**可能**无法评测。
+
 # Docker Compose
 
 使用 Docker Compose 可以快速部署一组 Docker 容器服务。请**不要**从发行版官方软件源中安装 Docker Compose。
